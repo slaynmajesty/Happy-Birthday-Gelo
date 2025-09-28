@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Langga!!</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,700&family=Raleway:ital,wght@0,400;1,600&display=swap');
+
+  body, html {
+    margin: 0; padding: 0; height: 100%; width: 100%;
+    font-family: 'Raleway', sans-serif;
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+    overflow-x: hidden;
+  }
+  .page {
+    display: none;
+    min-height: 100vh;
+    width: 100vw;
+    justify-content: flex-start;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 30px 20px;
+    position: relative;
+    overflow-y: auto;
+  }
+  .active { display: flex; }
+
+  h1,h2 { font-family: 'Playfair Display', serif; font-style: italic; color: #fff;
+          margin-bottom: 20px; text-shadow: 2px 2px 6px rgba(0,0,0,0.4); }
+  .btn {
+    margin-top: 20px; padding: 10px 22px;
+    background: #fff; border: none; border-radius: 25px;
+    font-weight: bold; cursor: pointer; transition: 0.3s;
+  }
+  .btn:hover { background: #ff9eb5; color: white; }
+
+  .frame {
+    width: 220px; height: 300px; border-radius: 20px;
+    overflow: hidden; box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+    margin-bottom: 20px; position: relative;
+  }
+  .frame img { width: 100%; height: 100%; object-fit: cover; }
+
+  .sparkle {
+    position: absolute; width: 8px; height: 8px;
+    background: yellow; border-radius: 50%;
+    box-shadow: 0 0 8px yellow; animation: sparkleAnim 1.5s infinite;
+  }
+  @keyframes sparkleAnim {
+    0%{transform:translate(0,0) scale(1);opacity:1;}
+    50%{transform:translate(0,10px) scale(1.5);opacity:0.7;}
+    100%{transform:translate(0,0) scale(1);opacity:1;}
+  }
+
+  .letter-container {
+    max-width: 600px; height: 60vh; overflow-y: auto;
+    padding: 20px; border-radius: 20px;
+    backdrop-filter: blur(12px);
+    background: rgba(255,255,255,0.2);
+    color: #fff; text-align: left; font-style: italic;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+    white-space: pre-wrap;
+  }
+
+  .film-strip { display: flex; flex-direction: column; gap: 15px; }
+  .film-strip img {
+    width: 80%; max-width: 320px;
+    border-radius: 12px; box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+    align-self: center; opacity: 0; transform: translateY(30px);
+    animation: popIn 0.5s forwards;
+  }
+  @keyframes popIn { to{opacity:1; transform:translateY(0);} }
+
+  .heart {
+    position: absolute; bottom: -20px; color: #ff5e78; font-size: 20px;
+    animation: floatUp 6s linear infinite;
+  }
+  @keyframes floatUp {
+    0%{transform:translateY(0) scale(1);opacity:1;}
+    100%{transform:translateY(-120vh) scale(1.5);opacity:0;}
+  }
+  @keyframes fall { to{transform:translateY(120vh) rotate(360deg);opacity:0;} }
+
+  /* Music button */
+  #musicBtn {
+    position: fixed; top: 15px; right: 15px;
+    background: #ff6f98; border:none; padding:10px 15px;
+    border-radius: 12px; color:#fff; font-weight:bold; cursor:pointer;
+    z-index: 999;
+  }
+</style>
+</head>
+<body>
+
+<!-- Background music -->
+<audio id="bgMusic" preload="auto" loop>
+  <source src="palagi.mp3" type="audio/mpeg">
+</audio>
+<button id="musicBtn">Play Music 🎵</button>
+
+<!-- Page 1 -->
+<div class="page active" id="page1">
+  <h1>Happy Birthday Langga!!</h1>
+  <div class="frame">
+    <img src="https://i.ibb.co/Y7YwTPzx/6244501188888349088.jpg" alt="You two">
+  </div>
+  <button class="btn" onclick="nextPage(2)">Kindly play the music before proceeding</button>
+</div>
+
+<!-- Page 2 -->
+<div class="page" id="page2">
+  <h1>20 ka naaa 🎉</h1>
+  <div class="letter-container" id="letterContainer"></div>
+  <button class="btn" onclick="nextPage(3)">Next</button>
+</div>
+
+<!-- Page 3 -->
+<div class="page" id="page3">
+  <h1>Virtual or not, the wish still counts</h1>
+  <div class="frame" id="cakeFrame">
+    <img src="https://i.pinimg.com/1200x/37/43/b0/3743b0faf59d150c96efa540ad103737.jpg" alt="Cake">
+  </div>
+  <button class="btn" onclick="nextPage(4)">Click for a surprise</button>
+</div>
+
+<!-- Page 4 -->
+<div class="page" id="page4">
+  <h2>20 fav moments for your 20th birthday 🫶</h2>
+  <div class="film-strip">
+    <!-- Old photos -->
+    <img src="https://i.ibb.co/PvLYk0wT/6244501188888349096.jpg">
+    <img src="https://i.ibb.co/238pn2r5/6244501188888349090.jpg">
+    <img src="https://i.ibb.co/pjHZRr9x/6244501188888349091.jpg">
+    <img src="https://i.ibb.co/jvz4zknV/6244501188888349093.jpg">
+    <img src="https://i.ibb.co/ycSCF00P/6244501188888349097.jpg">
+    <img src="https://i.ibb.co/fzwmgDXy/6244501188888349095.jpg">
+    <img src="https://i.ibb.co/8DRXMzJm/6244501188888349094.jpg">
+
+    <!-- New photos -->
+    <img src="https://i.ibb.co/fYTCyDsY/6233424266368501692.jpg">
+    <img src="https://i.ibb.co/5Wxhdv0p/6233424266368501689.jpg">
+    <img src="https://i.ibb.co/x48n5hw/3a49a1ba-6456-41c2-a7ad-a3269d05ca3e.jpg">
+    <img src="https://i.ibb.co/rfHmbWkv/cfdf2db5-2e79-4b3e-951d-bb797da7b748.jpg">
+    <img src="https://i.ibb.co/BVv68Rcy/6190361996545868744.jpg">
+    <img src="https://i.ibb.co/gbF6nm4X/6199256487268827062.jpg">
+    <img src="https://i.ibb.co/Z6w9MS5S/6217757372428960474.jpg">
+    <img src="https://i.ibb.co/1ftvp52H/6246752988702035544.jpg">
+    <img src="https://i.ibb.co/7t6VLm1g/6246752988702035542.jpg">
+    <img src="https://i.ibb.co/7NRtHPHK/6246752988702035543.jpg">
+    <img src="https://i.ibb.co/whrgKjPp/6199256487268827069.jpg">
+    <img src="https://i.ibb.co/Q3R4H32N/6246752988702035545.jpg">
+    <img src="https://i.ibb.co/Q3VsJCh3/6246752988702035546.jpg">
+  </div>
+  <p style="color:#fff; font-style:italic; margin-top:20px;">
+    These are just some of the memories we’ve shared, but they don’t even cover how much joy you’ve brought into my life. I can’t wait to make more memories with you — the kind we’ll look back on and smile about for years.💖
+  </p>
+</div>
+
+<script>
+let currentPage=1;
+const letterText=`20 kana ya loveee 😭🩷gurang ka na HAHAHA but still my baby japonn hehe. Happy Birthday my loveee 🫶✨ grabe ka daaiig sangg time noh, 20 kana ya. Even though waay ta class subong so indi ko ya ka upod sa imo or celebrate in person, please know I’m still with you in spirit, loving you and cheering for you from here.
+
+Love, as you turn 20, I just want you to remember how far you’ve come. Indi gd simple ang mga things nga na agyan mo, pero look at you now—still standing, still fighting, still growing. You inspire me so much with the way you keep going kahit kapoy or daw indi na kaya or bisang pirmi kaw ga hambal na indi na ko ya loveee HWHAHAHA you still continue tho. You deserve all the love, happiness, and peace in the world.
+
+I’ll always be here wether in good days, bad days, your smiles, and tears. You’re nooott alone langgaa haa, you have me always bisan ga subggod me🥺. And sorry man if may times nga I am silent when I feel things or indi ko ma express fully how much I love you. But I love youu so muchh giidd
+
+For your 20th, my wish is simple but from the heart: I hope your 20s bring you peace, laughter, love, and countless moments where you feel truly special—kay you really deserve that and more.
+
+Happy Birthday again my loveee 🥹🎂🤍 thank you for being born, thank you for existing, thank you for loving me the way you do. I love you sooo much, sobra pa sa sobra. Here’s to more birthdays together, more memories, more kilig-kilig moments, and more years of loving each other. mwaamwamwaamwaaa 🫶✨`;
+
+function nextPage(num){
+  document.getElementById("page"+currentPage).classList.remove("active");
+  document.getElementById("page"+num).classList.add("active");
+  currentPage=num;
+  if(num===2) typeLetter();
+  if(num===3){ launchConfetti(); createSparkles(); }
+}
+
+// Hearts
+setInterval(()=>{
+  let heart=document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=Math.random()*16+16+"px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+},1000);
+
+// Letter typing
+function typeLetter(){
+  const container=document.getElementById("letterContainer");
+  container.textContent="";
+  let i=0;
+  function type(){
+    if(i<letterText.length){
+      container.textContent+=letterText.charAt(i);
+      i++;
+      setTimeout(type,15);
+    }
+  }
+  type();
+}
+
+// Confetti
+function launchConfetti(){
+  for(let i=0;i<25;i++){
+    let conf=document.createElement("div");
+    conf.innerHTML="🎉";
+    conf.style.position="absolute";
+    conf.style.left=Math.random()*100+"vw";
+    conf.style.top="-20px";
+    conf.style.fontSize=Math.random()*20+20+"px";
+    conf.style.animation="fall 3s linear forwards";
+    document.body.appendChild(conf);
+    setTimeout(()=>conf.remove(),3000);
+  }
+}
+// Sparkles on cake
+function createSparkles(){
+  const frame=document.getElementById("cakeFrame");
+  for(let i=0;i<12;i++){
+    let s=document.createElement("div");
+    s.classList.add("sparkle");
+    s.style.left=Math.random()*100+"%";
+    s.style.top=Math.random()*100+"%";
+    frame.appendChild(s);
+    setTimeout(()=>s.remove(),3000);
+  }
+}
+
+// Music control
+const music=document.getElementById("bgMusic");
+const btn=document.getElementById("musicBtn");
+btn.addEventListener("click",async()=>{
+  try{
+    await music.play();
+    btn.textContent="Pause Music ⏸️";
+    btn.onclick=()=>{music.pause(); btn.textContent="Play Music 🎵";};
+  }catch(e){alert("Music play failed: "+e);}
+});
+</script>
+</body>
+</html>
